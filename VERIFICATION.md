@@ -1,31 +1,37 @@
 # Verification of version 1.0.0
 
-The release supplies the proof source, [reproduction commands](REPRODUCIBILITY.md) and [machine-readable results](evidence/results.json). Begin with [Main.lean](Main.lean), [Literature.lean](Literature.lean) and [Bridge.lean](Bridge.lean). The specification file imports Mathlib alone. Its entry `Literature.Strong` puts the shared threshold before all instances. `Literature.attained` supplies actual obstructions of minimum sizes. `Literature.review` proves the finite guarantees, strict eventual inequalities and limits.
+I state the two limits in [`Barrier.flagship`](Main.lean). For a second formulation, [Literature.lean](Literature.lean) imports only Mathlib and defines the colouring problems directly. In `Literature.Strong` the threshold precedes the choice of hypergraph, graph and lists. [Bridge.lean](Bridge.lean) proves that both minima are attained and derives the finite colouring statements, eventual strict inequalities and limits from `Barrier.flagship`.
 
-## Compilation and kernel replay
+## Build and kernel replay
 
-The release check used Lean 4.37.0-rc1 on Windows x86-64 with the pinned external packages already compiled. Mathlib was at `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`. The [Lean source hashes](evidence/source-hashes.txt) identify every module. The [import graph](evidence/core-imports.txt) has 406 modules and 560 local edges. Every module is reached from `Validation`.
+All 406 project modules compiled from source in a fresh output directory. The command `leanchecker --fresh --verbose Validation` then replayed the entire import closure in a fresh kernel environment. Both commands succeeded. The compiler issued 316 warnings, including deprecations and unused variables.
 
-The source build compiled every local module in a new output tree. The command `leanchecker --fresh --verbose Validation` replayed the full import closure in a fresh kernel environment. Both processes completed successfully. The build emitted 316 warnings including deprecations and unused variables. No proof placeholder or unapproved axiom was found. A source scan checks forbidden proof forms and cycles. The proof checks do not depend on that scan alone.
+The build used Lean 4.37.0-rc1 on Windows x86-64 with precompiled external packages, including Mathlib at `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`. The [source hashes](evidence/source-hashes.txt) identify the modules and the [import graph](evidence/core-imports.txt) lists the 560 local import edges. All modules are reachable from [Validation](Validation.lean).
 
-| Scope | Entries | Theorem entries | Distinct names | Distinct theorem names |
+## Axioms and dependencies
+
+The ten principal theorems depend only on `propext`, `Classical.choice` and `Quot.sound`. The [axiom table](evidence/axioms.tsv) lists the transitive axiom dependencies of each declaration. No proof placeholders or additional axioms were found.
+
+| Source | Entries | Theorem entries | Distinct names | Distinct theorem names |
 |---|---:|---:|---:|---:|
-| Main audit | 4,965 | 3,582 | 4,959 | 3,576 |
-| Additional review | 28 | 18 | 28 | 18 |
+| [Audit](Audit.lean) | 4,965 | 3,582 | 4,959 | 3,576 |
+| [ExtraAudit](reference/ExtraAudit.txt) | 28 | 18 | 28 | 18 |
 | Combined | 4,993 | 3,600 | 4,987 | 3,594 |
 
-[Audit.lean](Audit.lean) enumerates the original 402 local imports. Two are import-only. [ExtraAudit](reference/ExtraAudit.txt) checks the review declarations as well as the two drivers, which introduce no mathematical declarations. Six generated names occur twice across modules. [The duplicate check](reference/Duplicates.txt) compares their types and bodies. All six pairs agree.
+Six generated names occur in two modules each. The [duplicate check](reference/Duplicates.txt) confirms that the types and bodies agree in all six pairs.
 
-The [axiom table](evidence/axioms.tsv) records transitive dependencies. Each of the ten principal declarations uses only `propext`, `Classical.choice` and `Quot.sound`. The [local dependency closure](evidence/closure.txt) of `Barrier.flagship` has 3,151 names, including `Barrier.two_tests` and the application `Barrier.of_two_tests`. The earlier fixed-coefficient theorem `ErdosAsymptotic.flagship` is absent from this closure.
+The [dependency closure of `Barrier.flagship`](evidence/closure.txt) contains 3,151 local names. It includes `Barrier.two_tests` and `Barrier.of_two_tests`. The proof does not depend on `ErdosAsymptotic.flagship`, the fixed-coefficient result from my earlier work.
 
-## Exported proofs
+## Proof terms
 
-A separate export of the ten roots in [Validation.lean](Validation.lean) contains 23,432 declaration records. Its SHA-256 is
+The export of the ten theorems and their dependencies contains 23,432 declaration records. Nanoda, con-ron, con-leche, Lean's paranoid checker and Lean4Lean all accepted the same export. Its SHA-256 digest is
 
 ```text
 af6466fa8893f3694ef194e6101475708e5783f7cced7efc5aafa8dec953fdfc
 ```
 
-Nanoda, con-ron, con-leche, Lean's paranoid checker and Lean4Lean all exited successfully on that same stream. [Tool hashes](evidence/tools.sha256) identify the executables used. The [export inspector](tools/inspect_export.py) verifies that each target is a theorem with type and value indices. The [reference comparison](tools/check_claim.py) applies `Independent.simultaneous` to a separate [Boolean formulation](reference/Claim.txt) and compares the exported type structurally, ignoring binder names and expanding a numeral helper. The set-based statement is related by a proof in Lean.
+The [export inspector](tools/inspect_export.py) checks that each theorem has both a type and a proof expression. The [statement comparison](tools/check_claim.py) applies `Independent.simultaneous` to a separately written [Boolean formulation](reference/Claim.txt) and compares the exported types up to binder names and expansion of a numeral helper. The correspondence with the set formulation is proved in Lean.
 
-These are local software checks. The tools share a host, a toolchain distribution and an export format. The paranoid checker uses Lean's own kernel. Proof-export checks cover the chosen roots and their transitive dependencies. The complete development is covered by kernel replay. The manual CI workflow, independent installation on another computer and human peer review are outside these verification claims.
+All checks ran on one host with the same toolchain distribution. The five checkers share an export format, and the paranoid checker uses Lean's own kernel. The export covers the ten theorems and their dependencies. The kernel replay covers the full project. These results do not include a hosted CI run, a second-machine build or independent human peer review.
+
+[Reproduction instructions](REPRODUCIBILITY.md) · [Machine-readable results](evidence/results.json) · [Executable hashes](evidence/tools.sha256)

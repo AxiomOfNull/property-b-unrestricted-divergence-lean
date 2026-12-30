@@ -1,36 +1,65 @@
-# Reading the proof
+# Proof outline
 
-[The source import graph](evidence/core-imports.txt) is mechanically generated. The mathematical dependencies below need not be read in file order.
+I prove the two bounds by contradiction. If either fails, a fixed $C>0$ gives arbitrarily large counterexamples to the Property B bound. After partially colouring such a counterexample, I obtain two incompatible estimates for the frequency of a configuration of residual edges. The main difficulty is that the edges witnessing the configuration are chosen after the random ordering is known.
 
-1. **Extremal reduction.** Start with [Targets](Barrier/Targets.lean). The natural infima are attained. The image of the list assignment gives a hypergraph on the palette. A bad hypergraph supplies two copies of its edge set on a complete bipartite graph. The representation at chromatic number exactly three follows by recolouring a single point of an edge removed from an optimal obstruction. See [Chromatic](Barrier/Chromatic.lean) and [Numbered](Barrier/Numbered.lean).
-2. **Preserving badness.** [Preparation](Barrier/Preparation.lean) reduces failure to arbitrarily large pruned signed instances. [Restriction](Barrier/Restriction.lean) and [SignedRestriction](Barrier/SignedRestriction.lean) retain row identities while fixing some signs and marking vertices. Weighted incidence bounds control contacts at marked vertices.
-3. **One experiment.** [Arena](Barrier/Arena.lean) and [the common cut](Barrier/FixedCut.lean) relate a failed assignment to witnesses on a single rank sample. Local exchanges constrain available partners. The selection can use the whole outcome. [MasterCount](Barrier/MasterCount.lean), [ContactIntegral](Barrier/ContactIntegral.lean) and [ScreenIntegral](Barrier/ScreenIntegral.lean) integrate the resulting trace counts. A union bound treating selected winners as fixed would lose the essential estimate.
-4. **Two tails.** [Final estimates](ESTIMATES.md) explain the truncated clock, summable growing levels, terminal failures and parameter order. [Finish](Barrier/Finish.lean) constructs every input of [TwoTests](Barrier/TwoTests.lean). [FullRate](Barrier/FullRate.lean) averages both signs on the same cut. Under a counterexample, a sign of mass at least 1/4 supplies the event of mass at least 1/16 needed for exclusion.
-5. **Continuation and contradiction.** [History](Barrier/History.lean) controls excessive disjoint rows by a global maximal inequality. Successful histories give a common list by a continuation and independent inside redraw. [Posterior](Barrier/Posterior.lean) handles synchronization. Inclusion-array estimates and deletion obstruct frequent success. [Success](Barrier/Success.lean), [Exclusion](Barrier/Exclusion.lean) and [Realization](Barrier/Realization.lean) contradict the prepared event. The conclusion in [Main](Main.lean) follows for both extremal functions.
+## Comparing the two minima
 
-The Lean sources are the complete proof. This reading guide describes their organization.
+Suppose a bipartite graph has a list assignment that admits no proper colouring. If a set of colours split every list, vertices on one side could choose from the set and vertices on the other side from its complement. Thus the family of distinct lists fails Property B. There are at most as many distinct lists as vertices.
 
-## Where unrestrictedness enters
+Conversely, take a family without Property B and put a copy of each edge as a list on each side of a complete bipartite graph. In a proper colouring, the colours used on the left would meet every list. They could contain no entire list, since each vertex on the right needs a colour unused on the left. This would split the family. The two constructions give [`Barrier.minima`](Barrier/Targets.lean).
 
-The quantifiers in [`Goal901` and `Goal629`](Barrier/Targets.lean) put the integer threshold after the multiplier and before the ground set, family, graph or lists. Only the union of the finitely many edges matters. Passing to this support introduces no bound on its size. The same reasoning applies to the union of all the lists. For a graph with a bad list assignment, the distinct lists must form a family without Property B. Otherwise one shore could choose from a splitting set and the other from its complement. For the converse place a copy of every obstructing edge as a list on each shore of a complete bipartite graph. The colours used on the left would meet every list and contain no entire list, since a vertex on the right also needs a colour. This proves the comparison in [`Barrier.minima`](Barrier/Targets.lean).
+For $n\ge2$, remove one edge from a smallest obstruction to Property B and properly two-colour the remaining edges. The removed edge must be monochromatic. Giving one of its vertices a third colour makes every edge nonmonochromatic. This proves the connection with the chromatic formulation in [Chromatic](Barrier/Chromatic.lean) and [Numbered](Barrier/Numbered.lean).
 
-The proof of [`Barrier.two_tests`](Barrier/Finish.lean) first fixes the levels in terms of a multiplier alone. Its time horizon and threshold are uniform after the restriction parameters are fixed. The mesh can depend on the finite instance because it is chosen **inside** the proof that the instance is colourable. The two bounds in [`Literature.review`](Bridge.lean) use the maximum of the hypergraph and graph thresholds. [`Literature.attained`](Bridge.lean) excludes an empty minimum. The exact graph and chromatic-number conventions are handled in [IndependentSemanticAudit.lean](IndependentSemanticAudit.lean).
+## Restriction and random ordering
 
-## Why adaptive selection matters
+Only vertices belonging to an edge matter, so I can work on the finite union of the edges without imposing a bound on its size. The same observation applies to the union of the lists.
 
-After the partial colouring, residual rows may be identical as sets. They retain their indices throughout the counting argument. In the orientation under consideration, a contact consists of a central row and an opposite row meeting it at one label. A minimum-cost assignment can use the entire outcome to select the rows and their last vertices. Conditioning as though the winning rows had been specified in advance would bias their distribution.
+I fix some vertex colours while preserving the obstruction. Each remaining constraint is a row, with a sign specifying the colour it cannot take throughout. Two rows can now have the same underlying set. I keep their original indices so that sums over rows retain the correct multiplicities. Weighted incidence bounds control the contribution from marked vertices. See [Restriction](Barrier/Restriction.lean), [SignedRestriction](Barrier/SignedRestriction.lean) and [Preparation](Barrier/Preparation.lean).
 
-The proof records a history and sums the compatible choices over its fibres. It bounds the resulting weighted count with three potentials. One controls ordinary load. A second controls a bounded fraction of that load. For the third, keep a tail $P$ present and weight each active tail $A_i$ by its distance $d_i$ outside $P$. The distance is the sum of vertex speeds on $A_i\setminus P$. In the speed-weighted sum over one-point deletions, the total loss of that tail's contribution is exactly $d_i^2$. The integral over rank cuts therefore controls a second moment even for overlapping tails. [Integral.lean](Barrier/Integral.lean) supplies the single-step and integrated estimates. [ContactIntegral.lean](Barrier/ContactIntegral.lean) applies them to the counting problem.
+A single sample of ranks determines the initial colouring for both orientations of the cut. In a given orientation, I look for a minimum-cost assignment of vertices to rows that need a change of colour. Local exchanges restrict the possible choices. A *contact* is a pair of oppositely signed rows meeting in a single vertex. Outside the exceptional events, failure of the repair forces contacts with specific constraints on their ranks. The definitions appear in [Arena](Barrier/Arena.lean) and [FixedCut](Barrier/FixedCut.lean).
 
-## Why the two estimates contradict each other
+## Counting contacts chosen after sampling
 
-The common cut yields a positive supply of witnesses. For a suitable history, continuing the outside coordinates and resampling inside produces many contacts against **one common list**. The first-crossing estimate controls the histories where an adverse continuation has high conditional probability. In the reverse direction, the finite inclusion-array approximation and deletion argument bound the same statistic from above. See [the product statistic](Barrier/Statistic.lean), [localization](Barrier/Localization.lean) and [the list obstruction](Barrier/ListTheorem.lean).
+An optimal assignment can depend on the entire outcome. Conditioning on the selected rows as if they had been fixed in advance would bias the distribution. Instead, I group outcomes by the history they reveal and sum over the choices compatible with each history.
 
-For the notation of [`Rows.no_supply`](Barrier/Exclusion.lean), take positive mass $p$, cost at most $\alpha p$ and tolerance $\delta=(4\alpha)^2p/96$. The lower estimate at $4\alpha$ is at least
+Three potentials control this sum. The first measures the load, the second a bounded fraction of the load, and the third the distance from a fixed tail. For the third, keep a tail $P$ present and give each active tail $A_i$ weight
+
+```math
+d_i=\sum_{x\in A_i\setminus P}r_x,
+```
+
+where $r_x$ is the speed at vertex $x$. Deleting any one vertex of $A_i\setminus P$ removes that tail's contribution $d_i$. The total loss from this tail, weighted by the speeds of the deleted vertices, is therefore $d_i^2$. Summing over rank cuts controls a second moment even when the tails overlap. See [Integral](Barrier/Integral.lean), [MasterCount](Barrier/MasterCount.lean), [ContactIntegral](Barrier/ContactIntegral.lean) and [ScreenIntegral](Barrier/ScreenIntegral.lean).
+
+## Uniformity of the estimates
+
+I choose the two level cutoffs in terms of $C$ alone. Once the restriction parameters are fixed, the time horizon and the threshold for $n$ are uniform. The grid can be refined after the finite instance is given because only the existence of a colouring of that instance is at issue. The [probability estimates](ESTIMATES.md) give the bounds for growing and terminal events. [`Barrier.two_tests`](Barrier/Finish.lean) proves the estimates required in [TwoTests](Barrier/TwoTests.lean).
+
+Averaging in [FullRate](Barrier/FullRate.lean) gives a common cut for the two orientations. In an obstructed instance their active probabilities sum to at least $1/2$, so one is at least $1/4$. After the exceptional events are accounted for, the required witness event has probability at least $1/16$.
+
+## The contradiction
+
+I use a first-crossing bound to control histories at which an adverse continuation has high conditional probability. For a suitable history, continuing the outside coordinates and independently resampling the inside coordinates produces many contacts against one common list. [History](Barrier/History.lean) and [Posterior](Barrier/Posterior.lean) give the two ingredients. In the other direction, a finite approximation by inclusion arrays and a deletion argument bound the same statistic from above. See [Statistic](Barrier/Statistic.lean), [Localization](Barrier/Localization.lean) and [ListTheorem](Barrier/ListTheorem.lean).
+
+In the notation of [`Rows.no_supply`](Barrier/Exclusion.lean), suppose the probability is at least $p>0$ and the cost is at most $\alpha p$, where $\alpha>0$. Set $\delta=(4\alpha)^2p/96$. At $4\alpha$ the lower bound is at least
 
 ```math
 \frac{(4\alpha)^2}{24}\left(p-\frac{2\alpha p}{4\alpha}\right)
 =\frac{(4\alpha)^2p}{48}=2\delta.
 ```
 
-The upper estimate is strictly below $2\delta$. This closes the contradiction without a strict lower estimate. See the [probability estimates](ESTIMATES.md) for the separate early-time contribution when integer subtraction truncates at zero.
+The upper bound in [Success](Barrier/Success.lean) is strictly less than $2\delta$. This excludes the configuration in [Realization](Barrier/Realization.lean) and rules out the counterexample. [Main](Main.lean) gives both limits.
+
+The definitions in [Literature](Literature.lean) use only Mathlib. In [Bridge](Bridge.lean), `Literature.attained` proves that both minima are attained, and `Literature.review` takes the larger of the two thresholds to obtain a single threshold for both conclusions. [IndependentSemanticAudit](IndependentSemanticAudit.lean) gives the corresponding statements in the conventions of the two numbered problems.
+
+## Related work
+
+* [Erdős, *On a combinatorial problem II* (1964)](https://users.renyi.hu/~p_erdos/1964-08.pdf) gives the set formulation of Property B. [Erdős and Lovász (1975), p. 610](https://users.renyi.hu/~p_erdos/1975-34.pdf) discuss the chromatic formulation. The comparison of the two minima is due to [Erdős, Rubin and Taylor, *Choosability in graphs* (1980)](https://www.renyi.hu/~p_erdos/1980-07.pdf).
+* The [record for Problem 901](https://www.erdosproblems.com/901) describes the contributions of Beck and Pluhár. [Radhakrishnan and Srinivasan (2000)](https://www.cs.umd.edu/~srin/PDF/Older/hypercol-jou.pdf) obtained the bound with a logarithmic loss. [Cherkashin and Kozik](https://arxiv.org/abs/1310.1368) gave a random greedy argument.
+* [OpenAI Codex and Cinna Davis, *A square-root lower bound for Property B*](https://itsdavis.com/solved-conjectures/results/erdos-901-property-b/rounds/) use adaptive rounds. Their argument and my earlier formalization share an identity relating the change in an expected potential to deletion of a single point. I discuss this overlap in an [earlier comparison](https://github.com/AxiomOfNull/property-b-square-root-bound-lean/blob/13e08f0252f7b81f0dcc238bdbc473a329ab3f15/PROOF_COMPARISON.md). I also drew on their notes on [neighbour overlap](https://github.com/1337isnot1337/solved-conjectures/blob/0490ca38524dbf84ae137d1b45c1d47a6b56ade5/research/erdos-901-property-b/NOISE-TRANSFER.md), [time windows](https://github.com/1337isnot1337/solved-conjectures/blob/0490ca38524dbf84ae137d1b45c1d47a6b56ade5/research/erdos-901-property-b/WINDOW.md), [biased cuts](https://github.com/1337isnot1337/solved-conjectures/blob/0490ca38524dbf84ae137d1b45c1d47a6b56ade5/research/erdos-901-property-b/BIASED-CUTS.md) and [prescribed universes](https://github.com/1337isnot1337/solved-conjectures/blob/0490ca38524dbf84ae137d1b45c1d47a6b56ade5/research/erdos-901-property-b/FINITE-PALETTE.md) in studying recolouring, grids and singleton contacts. The logarithmic gain for biased cuts requires additional hypotheses. The prescribed-universe estimate depends on the ground-set size. Neither restriction occurs in the theorem here.
+* [Thomas Shanahan, *A Uniform Lower Bound for Fractional, Multicolour, Panchromatic, and Equitable Hypergraph Colouring*](https://github.com/tee-20190/multicolor-fractional-property-b/blob/67119c657d85c0e9f8e104f2dccb6d90ae7ec2c3/paper.md) treats several related colouring models. The ordinary two-colour case gives a fixed multiplier.
+
+## Lean sources
+
+I use the 50 modules under [`Asymptotic/`](Asymptotic/) and [`Asymptotic.lean`](Asymptotic.lean) unchanged from [my earlier formalization](https://github.com/AxiomOfNull/property-b-square-root-bound-lean/tree/13e08f0252f7b81f0dcc238bdbc473a329ab3f15) for probability, support and counting arguments. The proof of divergence does not invoke the earlier fixed-coefficient theorem. [Hall](Barrier/Hall.lean) adapts [Disjoint](Asymptotic/Disjoint.lean).
+
+The main argument is in [`Barrier/`](Barrier/). The auxiliary results on deletion, distance, prediction and signs are in [`EXPERIMENTS/`](EXPERIMENTS/). The [import graph](evidence/core-imports.txt) lists the formal dependencies.

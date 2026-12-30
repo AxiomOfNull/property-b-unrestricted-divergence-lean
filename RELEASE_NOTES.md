@@ -1,12 +1,16 @@
-# Beyond the Square-Root Lower Bound for Property B and Bipartite List Colouring
+# Version 1.0.0
 
 **Harsha Antham** · Undergraduate, Carnegie Mellon University
 
-This Lean 4 development proves that for every fixed real C > 0 and all sufficiently large n, every n-uniform hypergraph with at most C·2ⁿ√n edges has Property B. At the same threshold, every bipartite graph with at most C·2ⁿ√n vertices admits a proper colouring from every assignment of n-element lists. Both normalized minimum obstruction sizes therefore tend to infinity. No explicit rate or matching upper bound is asserted.
+I prove two lower bounds in Lean 4. For every real C > 0, both conclusions hold for all sufficiently large n.
 
-Start with [the theorem](https://github.com/AxiomOfNull/property-b-unrestricted-divergence-lean/blob/v1.0.0/Main.lean), [the independent specification](https://github.com/AxiomOfNull/property-b-unrestricted-divergence-lean/blob/v1.0.0/Literature.lean) and [the bridge](https://github.com/AxiomOfNull/property-b-unrestricted-divergence-lean/blob/v1.0.0/Bridge.lean).
+* Every n-uniform hypergraph with at most C·2ⁿ√n edges has Property B.
+* Every bipartite graph on at most C·2ⁿ√n vertices admits a proper colouring from every assignment of n-element lists.
 
-The [verification record](https://github.com/AxiomOfNull/property-b-unrestricted-divergence-lean/blob/v1.0.0/VERIFICATION.md) documents kernel replay and proof-export checks. The only axioms found for the principal results were `propext`, `Classical.choice` and `Quot.sound`. See [reproduction instructions](https://github.com/AxiomOfNull/property-b-unrestricted-divergence-lean/blob/v1.0.0/REPRODUCIBILITY.md). Download `property-b-v1.0.0.zip` and its matching SHA-256 file for the verified source archive. The GitHub-generated source archives have different packaging.
+The same threshold works for all ground sets and colour palettes. The proof gives no explicit rate of divergence or matching upper bound.
 
-The result and Lean formalization were AI-assisted. OpenAI Codex contributed substantially to the mathematics, implementation, verification and exposition. See [authorship and related work](https://github.com/AxiomOfNull/property-b-unrestricted-divergence-lean/blob/v1.0.0/PROVENANCE.md). No independent human peer review is claimed.
+[Main.lean](https://github.com/AxiomOfNull/property-b-unrestricted-divergence-lean/blob/v1.0.0/Main.lean) states both limits. [Literature.lean](https://github.com/AxiomOfNull/property-b-unrestricted-divergence-lean/blob/v1.0.0/Literature.lean) formulates the problems using only Mathlib, and [Bridge.lean](https://github.com/AxiomOfNull/property-b-unrestricted-divergence-lean/blob/v1.0.0/Bridge.lean) relates these statements to the formal proof.
 
+All 406 project modules compiled and passed fresh kernel replay. The principal theorems use only `propext`, `Classical.choice` and `Quot.sound`. See the [verification record](https://github.com/AxiomOfNull/property-b-unrestricted-divergence-lean/blob/main/VERIFICATION.md) and [reproduction instructions](https://github.com/AxiomOfNull/property-b-unrestricted-divergence-lean/blob/main/REPRODUCIBILITY.md).
+
+To reproduce version 1.0.0, download `property-b-v1.0.0.zip` and `property-b-v1.0.0.zip.sha256` from the [release](https://github.com/AxiomOfNull/property-b-unrestricted-divergence-lean/releases/tag/v1.0.0). The checksum applies to the attached ZIP. GitHub packages its automatic source downloads separately.

@@ -2,52 +2,67 @@
 
 **Harsha Antham** · Undergraduate, Carnegie Mellon University
 
-The result and Lean formalization were AI-assisted.
+I prove in Lean 4 that the minimum number of edges in an $n$-uniform hypergraph without Property B eventually exceeds every fixed multiple of $2^n\sqrt n$. The same lower bound holds for the minimum order of a bipartite graph that is not $n$-choosable.
 
-[Theorem](Main.lean#L20) · [Independent definitions](Literature.lean) · [Proof guide](PROOF.md) · [Verify the proof](REPRODUCIBILITY.md) · [Release v1.0.0](https://github.com/AxiomOfNull/property-b-unrestricted-divergence-lean/releases/tag/v1.0.0)
+[Lean theorem](Main.lean#L20) · [Proof outline](PROOF.md) · [Probability estimates](ESTIMATES.md) · [Reproduction instructions](REPRODUCIBILITY.md) · [Release v1.0.0](https://github.com/AxiomOfNull/property-b-unrestricted-divergence-lean/releases/tag/v1.0.0)
 
-## Result
+## Theorem
 
-Let $m(n)$ be the fewest edges in an $n$-uniform hypergraph without Property B. A family has Property B if some subset of its ground set meets every edge and contains none. Equivalently, one can give each vertex one of two colours so that both occur on every edge.
+A hypergraph has **Property B** if its vertices can be coloured with two colours so that every edge contains both. Write $m(n)$ for the minimum number of edges in an $n$-uniform hypergraph without Property B.
 
-Let $N_{\mathrm{list}}(n)$ be the fewest vertices in a bipartite graph for which some assignment of $n$-element lists admits no proper colouring from the lists. We count both parts of the graph.
+A graph is $n$-choosable if every assignment of a list of $n$ distinct colours to each vertex admits a proper colouring from the lists. Write $N_{\mathrm{list}}(n)$ for the minimum number of vertices in a bipartite graph that fails this condition, counting both parts.
+
+In this notation, the theorem reads
 
 ```math
 \lim_{n\to\infty}\frac{m(n)}{2^n\sqrt n}
 =\lim_{n\to\infty}\frac{N_{\mathrm{list}}(n)}{2^n\sqrt n}=+\infty.
 ```
 
-For **every** real $C>0$ there is one integer $n_0(C)$ such that for every integer $n\ge n_0(C)$ both conclusions hold.
+Equivalently, for every real $C>0$ there is an integer $n_0(C)$ such that for every $n\ge n_0(C)$ both statements hold.
 
-* Every family of at most $C\,2^n\sqrt n$ distinct $n$-sets has Property B.
-* Every bipartite graph on at most $C\,2^n\sqrt n$ vertices admits a proper choice from every assignment of $n$-element lists.
+* Every family of at most $C\,2^n\sqrt n$ distinct $n$-element sets has Property B.
+* Every bipartite graph on at most $C\,2^n\sqrt n$ vertices is $n$-choosable.
 
-Ground sets and palettes have no size bound. Lists can repeat at different vertices. The theorem imposes no degree, codegree or intersection restriction.
+The threshold is uniform over all ground sets and colour palettes. Lists may repeat at different vertices. There are no restrictions on degrees, codegrees or intersections.
 
-### Relation to the two problems
+## Relation to the Erdős problems
 
-For $n\ge2$, a smallest obstruction to Property B has chromatic number exactly three, as in [Erdős #901](https://www.erdosproblems.com/901). The second minimum is the function in [Erdős #629](https://www.erdosproblems.com/629). The [Erdős–Rubin–Taylor comparison](https://www.renyi.hu/~p_erdos/1980-07.pdf) gives $m(n)\le N_{\mathrm{list}}(n)\le 2m(n)$, so either limit implies the other.
+For $n\ge2$, an $n$-uniform hypergraph without Property B and with exactly $m(n)$ edges has chromatic number exactly three. This identifies $m(n)$ with the minimum in [Erdős #901](https://www.erdosproblems.com/901). The minimum in [Erdős #629](https://www.erdosproblems.com/629) is $N_{\mathrm{list}}(n)$. By [Erdős, Rubin and Taylor](https://www.renyi.hu/~p_erdos/1980-07.pdf),
 
-[Radhakrishnan and Srinivasan](https://www.cs.umd.edu/~srin/PDF/Older/hypercol-jou.pdf) proved a lower bound of order $2^n\sqrt{n/\log n}$. The [rounds argument of OpenAI Codex and Cinna Davis](https://itsdavis.com/solved-conjectures/results/erdos-901-property-b/rounds/) and [Antham's previous Lean release](https://github.com/AxiomOfNull/property-b-square-root-bound-lean/releases/tag/v1.0.0) give a fixed positive multiple of $2^n\sqrt n$. The present theorem eventually exceeds every fixed multiple. It gives no explicit rate of divergence or matching upper bound. The exact growth questions remain open in this work. See [sources and related results](PROVENANCE.md).
+```math
+m(n)\le N_{\mathrm{list}}(n)\le 2m(n).
+```
 
-## Reading the formal proof
+Thus either limit implies the other.
 
-| Mathematical question | Lean entry point |
+[Radhakrishnan and Srinivasan](https://www.cs.umd.edu/~srin/PDF/Older/hypercol-jou.pdf) proved a lower bound of order $2^n\sqrt{n/\log n}$. The [adaptive rounds argument in *A square-root lower bound for Property B*](https://itsdavis.com/solved-conjectures/results/erdos-901-property-b/rounds/) and [my earlier formalization](https://github.com/AxiomOfNull/property-b-square-root-bound-lean/releases/tag/v1.0.0) give a fixed positive multiple of $2^n\sqrt n$. Here the multiplier can be arbitrarily large. My proof gives no explicit rate of divergence and leaves the exact orders of growth open.
+
+## The argument
+
+I start with a hypothetical counterexample and partially colour its vertices. The remaining constraints still have no solution. I then try to repair a random colouring at minimum cost. With positive probability this forces many pairs of residual edges to meet in a single vertex.
+
+The choice of pairs can depend on the entire random ordering. I count the choices compatible with each history of the experiment. A deletion estimate gives an upper bound on the same count, contradicting the lower bound from the repair argument. The [proof outline](PROOF.md) explains this step and its [relation to earlier work](PROOF.md#related-work).
+
+## Formalization
+
+| Statement | Lean source |
 |---|---|
-| What do the limits say? | [`Barrier.flagship` and `Barrier.target_meaning`](Main.lean) |
-| Where are the probability estimates discharged? | [`Barrier.two_tests` and `Barrier.unrestricted`](Barrier/Finish.lean) |
-| What are the unrestricted finite conclusions? | [`Barrier.erdos901` and `Barrier.erdos629`](Barrier/Finish.lean) with [definitions](Barrier/Targets.lean) |
-| Do the numbered conventions agree? | [`Independent.simultaneous`, `Independent.strict_minima` and `Independent.numbered_divergence`](IndependentSemanticAudit.lean) |
-| Can the claims be stated independently? | [Mathlib-only definitions](Literature.lean), [`Literature.attained` and `Literature.review`](Bridge.lean) |
-| How do I check the axioms? | [Audit](Audit.lean) and [Validation](Validation.lean) |
+| The two limits and their interpretation | [`Barrier.flagship` and `Barrier.target_meaning`](Main.lean) |
+| Uniform probability estimates and finite colouring theorems | [`Barrier.two_tests`, `Barrier.unrestricted`, `Barrier.erdos901` and `Barrier.erdos629`](Barrier/Finish.lean) |
+| Definitions and comparison of the minima | [`Barrier.minima`](Barrier/Targets.lean) |
+| Conventions for the numbered problems | [`Independent.simultaneous`, `Independent.strict_minima` and `Independent.numbered_divergence`](IndependentSemanticAudit.lean) |
+| Formulation using only Mathlib | [`Literature.Strong`, `Literature.EventuallyStrict` and `Literature.Limits`](Literature.lean) |
+| Attainment of both minima and proof of the Mathlib formulation | [`Literature.attained` and `Literature.review`](Bridge.lean) |
 
-The proof starts from a putative counterexample. A partial colouring preserves the obstruction while controlling the weights of the residual edges. An optimal repair in a random ordering forces many simultaneous singleton intersections. The proof counts these adaptively selected witnesses on the same sample, then uses a deletion estimate to rule out the resulting concentration of intersections. The [proof guide](PROOF.md) explains the reduction. The [probability estimates](ESTIMATES.md) give the discrete clock bounds and summations.
+The [verification record](VERIFICATION.md) gives the scope of the kernel replay and proof checks. To reproduce them, follow the [Windows or Linux instructions](REPRODUCIBILITY.md) with Lean 4.37.0-rc1 and the [pinned dependencies](lake-manifest.json).
 
-The `Asymptotic` directory supplies earlier probability and combinatorial lemmas. `EXPERIMENTS` contains proved auxiliary results on deletion, distance, prediction and signs. `Barrier` contains the main argument. The independent statements and final checks are at the repository root.
+## Citation and reuse
 
-## Reproduction and citation
+Please cite the version or commit you use. [CITATION.cff](CITATION.cff) · [BibTeX](CITATION.bib) · [Release notes](RELEASE_NOTES.md)
 
-Use Lean 4.37.0-rc1, Python 3.10 or later and the [pinned packages](lake-manifest.json). From a clean checkout, `python3 -BS tools/scan.py` checks the manifest and import graph. Follow the [Windows or Linux instructions](REPRODUCIBILITY.md) to compile the proof and replay the kernel.
+I have not granted a blanket licence for this work. Please contact me if you need permission to reuse it. Lean, the external proof checkers and the Lake dependencies are distributed separately under their own terms. Mathlib, plausible, LeanSearchClient, importGraph, ProofWidgets, aesop, Qq and Batteries carry Apache-2.0 licences. Cli carries an MIT licence.
 
-The [verification record](VERIFICATION.md) distinguishes the local build, replay and proof-export checks. These checks share a host and toolchain. No independent human peer review or institutional endorsement is claimed. [Authorship, AI involvement and reuse](PROVENANCE.md) · [CITATION.cff](CITATION.cff) · [BibTeX](CITATION.bib) · [Release notes](RELEASE_NOTES.md)
+## Acknowledgment
 
+I used OpenAI Codex extensively to assist with the mathematical research, development of the proof, and Lean formalization.

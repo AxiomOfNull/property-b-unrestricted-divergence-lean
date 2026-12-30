@@ -10,10 +10,10 @@ version: "1.0.0"
 repository-code: "https://github.com/AxiomOfNull/property-b-unrestricted-divergence-lean"
 url: "https://github.com/AxiomOfNull/property-b-unrestricted-divergence-lean/releases/tag/v1.0.0"
 abstract: >-
-  A Lean 4 proof that the minimum edge count of an n-uniform hypergraph
-  without Property B, divided by two to the power n times the square root
-  of n, tends to infinity. The same divergence holds for the minimum order
-  of a bipartite graph that fails n-choosability.
+  I prove in Lean 4 that the minimum number of edges in an n-uniform
+  hypergraph without Property B eventually exceeds every fixed multiple
+  of 2ⁿ√n. The same lower bound holds for the minimum order of a bipartite
+  graph that is not n-choosable.
 keywords:
   - Property B
   - hypergraph colouring

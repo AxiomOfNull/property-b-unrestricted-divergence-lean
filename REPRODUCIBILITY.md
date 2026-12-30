@@ -1,6 +1,8 @@
-# From source to the theorem
+# Reproducing the Lean proof
 
-The source distribution has 406 Lean modules, including three independent review modules. Start in a fresh checkout, preferably with a short path. Use Git, Python 3.10+, Elan and Lean 4.37.0-rc1. No earlier project, private file or external proof certificate is needed. The project uses the Mathlib revision in `lake-manifest.json`. Preparing its nine dependencies requires network access or a matching cache. Avoid `lake update`. If necessary build the specified revision of Mathlib locally. The first scan can be run before dependency setup.
+I use Lean 4.37.0-rc1 and the nine package revisions pinned in [lake-manifest.json](lake-manifest.json). A fresh checkout contains all 406 project modules. To build them, install Git, Python 3.10 or later and Elan. A short checkout path is preferable on Windows.
+
+Run the commands below from the repository root. The first scan checks the source files, import graph and checksums offline. Preparing the dependencies requires network access or a [matching cache](#using-an-existing-dependency-cache). If a binary cache is unavailable, build the pinned Mathlib revision locally. Avoid `lake update`, which can change the dependency revisions.
 
 ## Linux shell
 
@@ -18,7 +20,7 @@ python3 -BS tools/inspect_run.py logs/recheck.txt
 
 ## Windows PowerShell
 
-Use a new directory and check each native command's exit code. The verification scripts use the Python standard library.
+The scripts use only the Python standard library. The PowerShell function below checks each native command's exit code.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
@@ -44,11 +46,17 @@ py -BS tools/inspect_run.py logs/recheck.txt
 Assert-LeanCommand
 ```
 
-The driver compiles every local dependency from source in topological order with the pinned external package paths. `--fresh` refuses an output directory containing project objects. Use new output and log names for subsequent runs. Allow several GB of free memory, reduce to one job if necessary and check disk space for Mathlib. There are deprecation and style warnings. A valid run must include all compilations and `Fresh replay OK Validation`. The audit enumerates the original imported modules and checks transitive axioms. Validation prints the additional reference and bridge dependencies. Check the quantifiers in [Literature](Literature.lean), [the bridge](Bridge.lean) and [the original statements](IndependentSemanticAudit.lean).
+## Interpreting the build
 
-## Independent verification of proof terms
+The driver compiles the local modules in dependency order. The `--fresh` option requires an output directory free of project objects. For a second run, choose new output and log paths. Allow several gigabytes of memory and enough disk space for Mathlib. Set `--jobs 1` if memory is limited.
 
-The following commands assume that the executables are in the same toolchain bin directory. They fail if a requested checker is absent. The mathematical proofs do not run these programs. On PowerShell use `py -BS` in place of `python3 -BS` and check the exit codes.
+Check that every compilation succeeds and the log contains `Fresh replay OK Validation`. The [version 1.0.0 build](VERIFICATION.md) produced deprecation and style warnings. A successful source scan alone establishes neither compilation nor kernel replay.
+
+To inspect the quantifiers, compare [the Mathlib formulation](Literature.lean), [the proof relating the formulations](Bridge.lean) and [the statements for the numbered problems](IndependentSemanticAudit.lean).
+
+## Checking the exported proofs
+
+To repeat the additional checks, put the exporter and the five checker executables in the toolchain's `bin` directory. The commands fail if a requested executable is absent. These tools are optional for building the Lean proof. In PowerShell, replace `python3 -BS` with `py -BS` and run `Assert-LeanCommand` after each command.
 
 ```sh
 python3 -BS tools/export_check.py --bin "$bin" --objects work/recheck --label ten export nanoda con-ron con-leche paranoid lean4lean
@@ -56,14 +64,16 @@ python3 -BS tools/inspect_export.py work/ten.ndjson
 python3 -BS tools/check_claim.py --bin "$bin" --objects work/recheck --label ten
 ```
 
-The export contains proofs and dependencies of ten named roots. The inspection script checks that each occurs as a theorem with a proof expression and lists the axiom records. It cannot replace type checking. The separate comparison script elaborates [an explicit Boolean statement](reference/Claim.txt), applies the actual theorem at that type and compares exported expressions after resolving one compiler-generated proof of a numeral side condition. The set formulation in Literature is a different statement with a proved bridge.
+The export includes ten theorems and their dependencies. The inspector checks for proof expressions and lists the axioms. The checkers validate the proof terms. The final command elaborates a [separate Boolean statement](reference/Claim.txt), applies `Independent.simultaneous` at that type and compares the exported expressions after expanding a compiler-generated proof of a numeral side condition. [Bridge.lean](Bridge.lean) handles the set formulation.
 
-## Existing dependency cache
+## Using an existing dependency cache
 
-For a separate checkout with the same nine external packages already built, replace the value of `--consumer .` by that checkout's directory. Pass the same `--consumer` argument to build.py, export_check.py and check_claim.py. The directory must contain `.lake/packages`. Use the pinned compiler and a new project output directory. The source-only scan can run without the cache.
+If another checkout already has all nine packages built at the pinned revisions, use its directory in place of `.` in `--consumer .`. Pass the same `--consumer` argument to `build.py`, `export_check.py` and `check_claim.py`. That directory must contain `.lake/packages`. Use the pinned compiler and a fresh output directory for the local modules.
 
-## Reading the results
+## Checking the remaining declarations
 
-The [verification record](VERIFICATION.md) explains the checks performed on Windows. The manual Actions workflow is optional. The Linux commands are provided for replication. A positive result requires a successful process exit. A scan or a partial compilation cannot certify the proof.
+To inspect declarations outside [Audit.lean](Audit.lean), copy [ExtraAudit.txt](reference/ExtraAudit.txt) and [Duplicates.txt](reference/Duplicates.txt) into `work/` with the extension `.lean`. Set `LEAN_PATH` to the absolute path of `work/recheck` followed by the nine absolute package paths ending in `.lake/build/lib/lean`. Separate the entries with the system path separator.
 
-To check project names outside the main audit, copy [ExtraAudit.txt](reference/ExtraAudit.txt) and [Duplicates.txt](reference/Duplicates.txt) to files with extension `.lean` under `work/`. Set `LEAN_PATH` to the absolute path of `work/recheck` followed by the nine absolute package paths ending in `.lake/build/lib/lean`. Use the system path separator, and run `lean work/ExtraAudit.lean` and `lean work/Duplicates.lean`. Expect 28 entries in the additional audit and six matching pairs of generated constants. These commands inspect the elaborated environment. They contribute no proof terms.
+Run `lean work/ExtraAudit.lean` and `lean work/Duplicates.lean`. Expect 28 additional entries and six matching pairs of generated constants. These commands inspect the elaborated environment without adding proof terms.
+
+The [verification record](VERIFICATION.md) describes the Windows run. The Linux commands and the optional [manual workflow](.github/workflows/verify.yml) are provided for replication.
