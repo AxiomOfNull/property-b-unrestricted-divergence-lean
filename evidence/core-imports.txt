@@ -1,0 +1,406 @@
+Asymptotic <- Asymptotic.Targets, Asymptotic.Flagship, Asymptotic.Failure, Asymptotic.Endpoint, Asymptotic.TerminalSum, Asymptotic.EmptyTrace, Asymptotic.Parameters, Asymptotic.SmallTerm, Asymptotic.Overlaps, Asymptotic.SumAll, Asymptotic.PhaseSum, Asymptotic.Tilt, Asymptotic.Phase, Asymptotic.Charges, Asymptotic.LabelAverage, Asymptotic.GapSum, Asymptotic.Window, Asymptotic.Partners, Asymptotic.Triple, Asymptotic.Common, Asymptotic.Low, Asymptotic.Discard, Asymptotic.RareSlots, Asymptotic.Pattern, Asymptotic.Stop, Asymptotic.PairCount, Asymptotic.Group, Asymptotic.Experiment, Asymptotic.Split, Asymptotic.RankMask, Asymptotic.Three, Asymptotic.Sparse, Asymptotic.Retreat, Asymptotic.Support, Asymptotic.Omission, Asymptotic.Witness, Asymptotic.Exposure, Asymptotic.Comparison, Asymptotic.Integrated, Asymptotic.Exchange
+Asymptotic.Arrival <- Asymptotic.Disjoint
+Asymptotic.Charges <- Asymptotic.LabelAverage, Asymptotic.GapSum
+Asymptotic.Colour <- Asymptotic.Experiment, Asymptotic.Targets
+Asymptotic.Common <- Asymptotic.PairCount
+Asymptotic.Comparison <- Asymptotic.Uniform, Asymptotic.Arrival
+Asymptotic.Deletion <- Asymptotic.Prefix
+Asymptotic.Discard <- Asymptotic.Exposure, Asymptotic.Targets
+Asymptotic.Disjoint <- 
+Asymptotic.Distance <- 
+Asymptotic.EmptyTrace <- Asymptotic.PhaseSum, Asymptotic.Discard
+Asymptotic.Endpoint <- Asymptotic.Parameters, Asymptotic.EmptyTrace
+Asymptotic.Exchange <- 
+Asymptotic.Experiment <- Asymptotic.RankMask, Asymptotic.Split, Asymptotic.Witness
+Asymptotic.Exposure <- Asymptotic.Comparison
+Asymptotic.Failure <- Asymptotic.TerminalSum, Asymptotic.Overlaps, Asymptotic.SumAll, Asymptotic.Endpoint
+Asymptotic.Flagship <- Asymptotic.Failure, Asymptotic.Support, Asymptotic.Three
+Asymptotic.GapSum <- Asymptotic.Triple
+Asymptotic.Group <- Asymptotic.Marks
+Asymptotic.Integrated <- Asymptotic.Deletion, Asymptotic.Rare
+Asymptotic.LabelAverage <- Asymptotic.Partners, Asymptotic.Window
+Asymptotic.Low <- Asymptotic.PairCount
+Asymptotic.Marks <- Asymptotic.Exposure, Asymptotic.Split
+Asymptotic.Omission <- Asymptotic.Integrated
+Asymptotic.Overlaps <- Asymptotic.PhaseSum, Asymptotic.Discard
+Asymptotic.PairCount <- Asymptotic.Sparse, Asymptotic.Exposure, Asymptotic.Slots, Asymptotic.Marks
+Asymptotic.Parameters <- Asymptotic.PhaseSum
+Asymptotic.Partners <- Asymptotic.Triple, Asymptotic.Pattern
+Asymptotic.Pattern <- Asymptotic.Colour, Asymptotic.Marks
+Asymptotic.Phase <- Asymptotic.Charges, Asymptotic.Stop, Asymptotic.Group
+Asymptotic.PhaseSum <- Asymptotic.Tilt
+Asymptotic.Prefix <- 
+Asymptotic.RankMask <- Asymptotic.Exposure, Asymptotic.Prefix
+Asymptotic.Rare <- Asymptotic.Distance
+Asymptotic.RareSlots <- Asymptotic.PairCount, Asymptotic.Rare
+Asymptotic.Retreat <- Asymptotic.Omission
+Asymptotic.Slots <- Asymptotic.Uniform
+Asymptotic.SmallTerm <- Asymptotic.PhaseSum, Asymptotic.Discard
+Asymptotic.Sparse <- Asymptotic.Retreat
+Asymptotic.Split <- Asymptotic.Uniform
+Asymptotic.Stop <- Asymptotic.Colour
+Asymptotic.SumAll <- Asymptotic.PhaseSum
+Asymptotic.Support <- Asymptotic.Targets
+Asymptotic.Targets <- 
+Asymptotic.TerminalSum <- Asymptotic.SmallTerm, Asymptotic.EmptyTrace, Asymptotic.Parameters
+Asymptotic.Three <- Asymptotic.Targets
+Asymptotic.Tilt <- Asymptotic.Phase
+Asymptotic.Triple <- Asymptotic.Common, Asymptotic.Low, Asymptotic.RareSlots
+Asymptotic.Uniform <- 
+Asymptotic.Window <- Asymptotic.Sparse
+Asymptotic.Witness <- Asymptotic.Exposure, Asymptotic.Exchange
+Audit <- IndependentSemanticAudit, Barrier.TailPrice, Barrier.ThreeTests, Barrier.DepthTail, Barrier.TerminalEvent
+Barrier.AcrossMasks <- Barrier.ClockCount
+Barrier.Adaptive <- Barrier.Single, Barrier.Scatter
+Barrier.AdaptiveHistory <- Barrier.Weighted
+Barrier.Alert <- Barrier.ShortFee
+Barrier.AllAxes <- Barrier.Replace
+Barrier.Alternative <- Barrier.TerminalLevel
+Barrier.Anchor <- Barrier.Draw
+Barrier.Arena <- Barrier.SignedRestriction, Asymptotic.Colour
+Barrier.Arrays <- Barrier.Words
+Barrier.Arrival <- Barrier.Clock
+Barrier.AverageIndex <- Barrier.PackGrid
+Barrier.Balance <- Barrier.LongPrice
+Barrier.Balanced <- Barrier.BudgetV
+Barrier.Band <- Barrier.ContactPlan
+Barrier.Batch <- Barrier.Union, Barrier.FinalGap
+Barrier.Bill <- Barrier.Fee
+Barrier.Binomial <- Barrier.Law
+Barrier.Bits <- Barrier.Screen
+Barrier.Blocks <- Barrier.Box
+Barrier.BlocksV <- Barrier.GraphEnergy, Barrier.SubsetEnergy
+Barrier.BothCosts <- Barrier.FourthPrice
+Barrier.Box <- Barrier.Continuation
+Barrier.Broad <- Barrier.EndSum
+Barrier.Budget <- Barrier.Slice
+Barrier.BudgetV <- Barrier.VariableCost
+Barrier.Cell <- Barrier.Law
+Barrier.Cells <- Barrier.UniformTail
+Barrier.CenterEvent <- Barrier.DiscountPlan
+Barrier.Channel <- Barrier.SyncBound
+Barrier.Cheap <- Barrier.FullRate
+Barrier.ChoiceIndex <- Barrier.Targets
+Barrier.ChooseClock <- Barrier.LogPhase
+Barrier.ChoosePack <- Barrier.AverageIndex
+Barrier.Chromatic <- Barrier.Targets
+Barrier.Clear <- Barrier.HighDegree, Barrier.Financing, Barrier.Sign12
+Barrier.Clip <- Barrier.FullScreen, Barrier.ContactIntegral
+Barrier.ClippedTicket <- Barrier.WitnessSplit, Barrier.Clip
+Barrier.Clipping <- Barrier.AllAxes
+Barrier.Clock <- Barrier.Grid13, Barrier.AdaptiveHistory
+Barrier.ClockCount <- Barrier.ThinClock, Barrier.SpeedCut
+Barrier.ClockFit <- Barrier.JointClock, Barrier.TerminalEvent
+Barrier.ClockHazard <- Barrier.Band
+Barrier.Collision <- Barrier.AllAxes
+Barrier.CommonGrid <- Barrier.Redraw
+Barrier.Compact <- Barrier.Refine
+Barrier.ContactIntegral <- Barrier.RankFrame
+Barrier.ContactPlan <- Barrier.TripleIntegral, Barrier.LinkClock
+Barrier.Contest <- Barrier.SignedFailure
+Barrier.Continuation <- Barrier.Exterior
+Barrier.Contrast <- Barrier.TripleData
+Barrier.Convert <- Barrier.Stage
+Barrier.CostIntegral <- Barrier.RarePrice
+Barrier.CoverCost <- Barrier.Pen
+Barrier.CoverRank <- Barrier.Risk
+Barrier.Crossed <- Barrier.Cube
+Barrier.Crowd <- Barrier.Pressure
+Barrier.Cube <- Barrier.Bits
+Barrier.CutControl <- Barrier.Rectangle
+Barrier.Cutoff <- Barrier.Predict
+Barrier.Cuts <- Barrier.Funding
+Barrier.Deck <- Barrier.RowPrice
+Barrier.DeepCapture <- Barrier.DeepPrice
+Barrier.DeepPrice <- Barrier.DeepProduct
+Barrier.DeepProduct <- Barrier.DeepStrip
+Barrier.DeepStrip <- Barrier.CoverCost
+Barrier.DeepSum <- Barrier.DeepCapture
+Barrier.Delete <- Barrier.Product
+Barrier.DenseCost <- Barrier.Crowd
+Barrier.DenseSplit <- Barrier.OmitPrice
+Barrier.DepthTail <- Barrier.TwoTests, Asymptotic.SumAll
+Barrier.Detected <- Barrier.ClippedTicket, Barrier.RankFrame
+Barrier.Directed <- Barrier.Long
+Barrier.DirectedGrid <- Barrier.Draw
+Barrier.Discard <- Barrier.Arrays
+Barrier.DiscountPlan <- Barrier.ClockHazard
+Barrier.Distance <- Barrier.GridBudget, EXPERIMENTS.Distance
+Barrier.Double <- Barrier.Crowd
+Barrier.Draw <- Barrier.NormalizeGrid
+Barrier.Drift <- Barrier.Protected
+Barrier.EndRoute <- Barrier.TerminalSum, Barrier.LevelCount
+Barrier.EndSum <- Barrier.OverlapV
+Barrier.EndTail <- Barrier.GrowingTail, Barrier.TerminalSum
+Barrier.Endpoint <- Barrier.Fluctuation
+Barrier.Envelope <- Barrier.Clock
+Barrier.EnvelopeCosts <- Barrier.ChooseClock
+Barrier.EnvelopeShift <- Barrier.Endpoint
+Barrier.Erratic <- Barrier.Broad
+Barrier.Exclusion <- Barrier.Success
+Barrier.Expense <- Barrier.LocalBudget
+Barrier.Experiment <- Barrier.GridTheorem, Barrier.TwoPoints, Barrier.Simultaneous
+Barrier.Exponential <- Barrier.Packing
+Barrier.Exterior <- Barrier.History, Asymptotic.Split
+Barrier.Factory <- Barrier.Reseed
+Barrier.FactoryProfile <- Barrier.Factory
+Barrier.Fee <- Barrier.Distance
+Barrier.FewTails <- Barrier.KeyCharge, Barrier.ChoosePack
+Barrier.FinalAccount <- Barrier.OverlapCost, Barrier.EnvelopeCosts, Barrier.ClockFit
+Barrier.FinalGap <- Barrier.ProductBound, Barrier.Scales
+Barrier.Financing <- Barrier.Invoice
+Barrier.Finish <- Barrier.FinalAccount
+Barrier.FixedCut <- Barrier.Stages, Barrier.Reflected
+Barrier.Fluctuation <- Barrier.FullScreen
+Barrier.Fourth <- Barrier.RemoveSlot
+Barrier.FourthPrice <- Barrier.LevelPrice
+Barrier.Frame <- Barrier.Retain
+Barrier.FrontCost <- Barrier.Horizon
+Barrier.Frontier <- Barrier.OrientedData
+Barrier.FullRate <- Barrier.Shifted
+Barrier.FullScreen <- Barrier.Crossed, Barrier.Record
+Barrier.Funding <- Barrier.RegularDeck
+Barrier.Gather <- Barrier.Convert
+Barrier.GatherCosts <- Barrier.JointControl
+Barrier.GraphEnergy <- Barrier.Clear
+Barrier.Greedy <- Barrier.Contest
+Barrier.Grid13 <- Barrier.Offers
+Barrier.GridBudget <- Barrier.Integral, Barrier.Window
+Barrier.GridDrift <- Barrier.Frontier
+Barrier.GridMarginals <- Barrier.GridPrice
+Barrier.GridPrice <- Barrier.Deck
+Barrier.GridTheorem <- Barrier.ProjectionLoss
+Barrier.GrowingIntegral <- Barrier.GrowingScale, Barrier.GrowingPrice
+Barrier.GrowingPrice <- Barrier.PrescribedWindow
+Barrier.GrowingScale <- Barrier.PrescribedWindow
+Barrier.GrowingSum <- Barrier.GrowingIntegral
+Barrier.GrowingTail <- Barrier.GrowingSum, Barrier.DepthTail
+Barrier.Hall <- 
+Barrier.HighDegree <- Barrier.Neighborhood, Barrier.Prior
+Barrier.History <- Asymptotic.Uniform
+Barrier.Horizon <- Barrier.Preparation
+Barrier.Identify <- Barrier.Propagation
+Barrier.Incidence <- Barrier.TrimCost
+Barrier.IncidenceEnergy <- Barrier.ScreenBound, Barrier.Crossed
+Barrier.InitialBoard <- Barrier.PairTree
+Barrier.InsidePrice <- Barrier.ShadeLabel
+Barrier.Integral <- Barrier.Pivots
+Barrier.Invoice <- Barrier.BothCosts
+Barrier.InvoiceBound <- Barrier.LocalSum, Barrier.SignSum
+Barrier.JamBound <- Barrier.DeepSum
+Barrier.JointClock <- Barrier.ChooseClock
+Barrier.JointControl <- Barrier.TwoTests, Barrier.TailPrice
+Barrier.KeyCharge <- Barrier.Double
+Barrier.LabelDraw <- Barrier.TripleData, Barrier.Record, Asymptotic.Marks
+Barrier.Law <- Asymptotic.Uniform
+Barrier.LeftCover <- Barrier.Erratic
+Barrier.LemmaE <- Barrier.Cells
+Barrier.LemmaM <- Barrier.Spare
+Barrier.Level <- Barrier.Prescribed, Barrier.Qualify
+Barrier.LevelCount <- Barrier.TerminalClock
+Barrier.LevelPrice <- Barrier.TiltWindow
+Barrier.Light <- Barrier.Statistic
+Barrier.LinkClock <- Barrier.Level, Barrier.Fourth
+Barrier.ListTheorem <- Barrier.Localization
+Barrier.LocalBudget <- Barrier.Gather
+Barrier.LocalSum <- Barrier.TotalCharge
+Barrier.Localization <- Barrier.Directed
+Barrier.LogPhase <- Barrier.GrowingTail
+Barrier.Long <- Barrier.Balance
+Barrier.LongPrice <- Barrier.WitnessMass
+Barrier.LongSlot <- Barrier.Window, Barrier.Clock
+Barrier.Loss <- Barrier.Cell, Barrier.CutControl
+Barrier.ManyPairs <- Barrier.UniformCut
+Barrier.MaskJoint <- Barrier.MaskTilt
+Barrier.MaskTilt <- Barrier.LabelDraw
+Barrier.MasterCount <- Barrier.SparsePrice, Barrier.CostIntegral
+Barrier.Matrix <- Barrier.Budget
+Barrier.Mirror <- Barrier.Twins
+Barrier.Mixture <- Barrier.Clip
+Barrier.MomentPrice <- Barrier.PairCharge
+Barrier.Neighborhood <- Barrier.Sign12
+Barrier.NoiseCost <- Barrier.BlocksV, Barrier.WeightedBill
+Barrier.NormalStop <- Barrier.Drift
+Barrier.Normalize <- Barrier.Pad
+Barrier.NormalizeGrid <- Barrier.Frame
+Barrier.Numbered <- Barrier.ChoiceIndex, Barrier.Chromatic
+Barrier.Observe <- Barrier.Identify
+Barrier.OffDiagonal <- Barrier.Matrix
+Barrier.Offers <- Barrier.Rows
+Barrier.OmitPrice <- Barrier.ShortPrice
+Barrier.Opportunity <- Barrier.Envelope
+Barrier.OrientedData <- Barrier.FixedCut, Barrier.ResidualGap, Barrier.FactoryProfile
+Barrier.OtherPrice <- Barrier.LeftCover
+Barrier.Outliers <- Barrier.Reduce
+Barrier.OverlapCost <- Barrier.JointClock
+Barrier.OverlapV <- Barrier.Remainder, Barrier.Ties
+Barrier.Pack <- Barrier.Tariff
+Barrier.PackGrid <- Barrier.Pack
+Barrier.Packing <- Barrier.Refresh
+Barrier.Pad <- Barrier.Discard
+Barrier.PairCharge <- Barrier.Contrast
+Barrier.PairDrift <- Barrier.RowDrift
+Barrier.PairPrice <- Barrier.ManyPairs
+Barrier.PairProduct <- Barrier.TiltPair
+Barrier.PairTree <- Barrier.SingleTree
+Barrier.PatternBound <- Barrier.PatternPrice
+Barrier.PatternPrice <- Barrier.SlotPattern
+Barrier.PayContact <- Barrier.Reject
+Barrier.PayJam <- Barrier.JamBound
+Barrier.PeelLabel <- Barrier.Selection
+Barrier.Pen <- Barrier.ThreeTests
+Barrier.Pivots <- Barrier.Arrival
+Barrier.Posterior <- Barrier.Law
+Barrier.Predict <- Barrier.OffDiagonal
+Barrier.Preparation <- Barrier.Cuts
+Barrier.Prescribed <- Barrier.Usable
+Barrier.PrescribedWindow <- Barrier.GatherCosts
+Barrier.Pressure <- Barrier.PairPrice
+Barrier.PriceTest <- Barrier.ListTheorem
+Barrier.Prior <- Barrier.Anchor
+Barrier.Product <- Barrier.Law, Barrier.Arrays, EXPERIMENTS.Deletion
+Barrier.ProductBound <- Barrier.Delete
+Barrier.Profile <- Barrier.ContactIntegral, Barrier.EnvelopeShift
+Barrier.Projection <- Barrier.Cutoff
+Barrier.ProjectionLoss <- Barrier.Prior, Barrier.DirectedGrid, Barrier.PriceTest
+Barrier.Propagation <- Barrier.Series
+Barrier.Protected <- Barrier.Query
+Barrier.ProtectedPrice <- Barrier.Financing, Barrier.WeightedBill
+Barrier.Qualify <- Barrier.Contest
+Barrier.Query <- Barrier.RareCenters
+Barrier.RWeights <- Barrier.Residual
+Barrier.RankFrame <- Barrier.SelectedCost
+Barrier.RareCenters <- Barrier.Restriction
+Barrier.RareMoment <- Barrier.ShortPrice
+Barrier.RarePrice <- Barrier.RareMoment
+Barrier.RateChoice <- Barrier.Outliers, Barrier.Scales
+Barrier.ReadyGrid <- Barrier.Cheap
+Barrier.Realization <- Barrier.Expense, Barrier.Reindex, Barrier.Targets
+Barrier.Record <- Barrier.Posterior
+Barrier.Rectangle <- Barrier.Exponential, Barrier.Incidence
+Barrier.Redraw <- Barrier.Continuation
+Barrier.Reduce <- Barrier.InitialBoard
+Barrier.Refine <- Barrier.Regular
+Barrier.Reflected <- Barrier.Factory
+Barrier.Refresh <- Barrier.Record
+Barrier.Region <- Barrier.ListTheorem, Barrier.Variation
+Barrier.Regions <- Barrier.Detected, Barrier.ScreenIntegral
+Barrier.Regular <- Barrier.Loss
+Barrier.RegularDeck <- Barrier.GridMarginals
+Barrier.RegularGrid <- Barrier.Experiment
+Barrier.Reindex <- Barrier.Gather, Barrier.Exclusion
+Barrier.Reject <- Barrier.NoiseCost, Barrier.ProtectedPrice, Barrier.TwoSides
+Barrier.Remainder <- Barrier.ReadyGrid
+Barrier.RemoveSlot <- Barrier.PatternBound
+Barrier.Replace <- Barrier.Walk
+Barrier.Reseed <- Barrier.Mixture, Barrier.Profile
+Barrier.Residual <- Barrier.NormalStop, Asymptotic.Targets
+Barrier.ResidualGap <- Barrier.Realization
+Barrier.ResidueV <- Barrier.OtherPrice
+Barrier.Restriction <- Asymptotic.Uniform
+Barrier.Retain <- Barrier.Region
+Barrier.Risk <- Barrier.Alert
+Barrier.RowDrift <- Barrier.WidthDrift
+Barrier.RowPrice <- Barrier.GridDrift
+Barrier.Rows <- Barrier.Box, Barrier.CommonGrid
+Barrier.Sampled <- Barrier.Batch
+Barrier.Scales <- Asymptotic.Targets
+Barrier.Scatter <- Barrier.Hall, Barrier.Blocks
+Barrier.Screen <- Barrier.Posterior, EXPERIMENTS.Sign
+Barrier.ScreenBound <- Barrier.ScreenEnergy
+Barrier.ScreenEnergy <- Barrier.Screen
+Barrier.ScreenIntegral <- Barrier.TraceScreen
+Barrier.Select <- Barrier.SelectMass
+Barrier.SelectMass <- Barrier.InvoiceBound
+Barrier.SelectedCost <- Barrier.PeelLabel
+Barrier.Selection <- Barrier.InsidePrice
+Barrier.Series <- Barrier.Binomial, Barrier.ProductBound
+Barrier.ShadeLabel <- Barrier.ShadePrice
+Barrier.ShadePrice <- Barrier.CenterEvent
+Barrier.Shifted <- Barrier.SplitRate
+Barrier.Short <- Barrier.Light
+Barrier.ShortFee <- Barrier.ShortPair
+Barrier.ShortPair <- Barrier.StripGate
+Barrier.ShortPrice <- Barrier.MomentPrice
+Barrier.Sign12 <- Barrier.IncidenceEnergy
+Barrier.SignSum <- Barrier.TotalCharge
+Barrier.SignedFailure <- Barrier.Arena
+Barrier.SignedRestriction <- Barrier.RateChoice
+Barrier.Simultaneous <- Barrier.Window
+Barrier.Single <- Barrier.Blocks, Asymptotic.Arrival
+Barrier.SingleLabel <- Barrier.GatherCosts
+Barrier.SingleTree <- Barrier.PairDrift
+Barrier.Slice <- Barrier.Channel
+Barrier.SlotPattern <- Barrier.LongSlot
+Barrier.SmallCells <- Barrier.Survival, Barrier.LemmaM
+Barrier.Span <- Barrier.Bill
+Barrier.Spare <- Barrier.Normalize
+Barrier.SparsePrice <- Barrier.DenseSplit
+Barrier.SpeedCut <- Barrier.MasterCount
+Barrier.SpeedSum <- Barrier.Warning
+Barrier.SplitRate <- Barrier.Mirror
+Barrier.Stage <- Barrier.Regions
+Barrier.Stages <- Barrier.Alternative, Barrier.Reindex
+Barrier.Statistic <- Barrier.Sampled
+Barrier.StripGate <- Barrier.SpeedSum
+Barrier.SubsetEnergy <- Barrier.Financing
+Barrier.Success <- Barrier.RegularGrid
+Barrier.Survival <- Barrier.Collision, Barrier.Clipping
+Barrier.SyncBound <- Barrier.Record
+Barrier.TailDiscount <- Barrier.Financing
+Barrier.TailPrice <- Barrier.TailDiscount
+Barrier.Targets <- Asymptotic.Support
+Barrier.Tariff <- Barrier.DenseCost
+Barrier.TerminalClock <- Barrier.GatherCosts
+Barrier.TerminalEvent <- Barrier.EndRoute, Barrier.EndTail
+Barrier.TerminalLevel <- Barrier.Level
+Barrier.TerminalPrice <- Barrier.TerminalClock, Barrier.SingleLabel
+Barrier.TerminalSum <- Barrier.TerminalPrice
+Barrier.Testing <- Barrier.Observe, Barrier.LemmaE
+Barrier.ThinClock <- Barrier.TrialClock
+Barrier.ThreeTests <- Barrier.ResidueV
+Barrier.Ties <- Barrier.FewTails
+Barrier.TiltIntegral <- Barrier.WeightPair
+Barrier.TiltPair <- Barrier.Profile
+Barrier.TiltWindow <- Barrier.FrontCost
+Barrier.Toll <- Barrier.FewTails
+Barrier.TotalCharge <- Barrier.UnitPrice
+Barrier.TraceScreen <- Barrier.TiltIntegral
+Barrier.Transfer <- Barrier.Testing
+Barrier.TrialClock <- Barrier.MaskJoint
+Barrier.Trim <- Barrier.Projection
+Barrier.TrimCost <- Barrier.Trim
+Barrier.TripleData <- Barrier.Fee, Asymptotic.Omission
+Barrier.TripleIntegral <- Barrier.AcrossMasks
+Barrier.Twins <- Barrier.CoverRank
+Barrier.TwoPoints <- Barrier.Sampled
+Barrier.TwoSides <- Barrier.BlocksV
+Barrier.TwoTests <- Barrier.PayJam
+Barrier.UniformCut <- Barrier.Balanced
+Barrier.UniformTail <- Barrier.Unscale
+Barrier.Union <- Barrier.Transfer
+Barrier.UnitPrice <- Barrier.PayContact
+Barrier.Unscale <- Barrier.SmallCells, Barrier.ProductBound
+Barrier.Usable <- Barrier.Greedy
+Barrier.VariableCost <- Barrier.Select
+Barrier.Variation <- Barrier.Span
+Barrier.Walk <- Barrier.Compact, Barrier.Words
+Barrier.Warning <- Barrier.Toll
+Barrier.WeightPair <- Barrier.PairProduct, Barrier.Detected, Barrier.Reseed
+Barrier.Weighted <- Barrier.Adaptive
+Barrier.WeightedBill <- Barrier.HighDegree
+Barrier.WidthDrift <- Barrier.RWeights
+Barrier.Window <- Barrier.Opportunity
+Barrier.WitnessMass <- Barrier.Short
+Barrier.WitnessSplit <- Barrier.LinkClock
+Barrier.Words <- Barrier.Incidence
+Bridge <- Literature, IndependentSemanticAudit
+EXPERIMENTS.CheckAll <- EXPERIMENTS.Deletion, EXPERIMENTS.Distance, EXPERIMENTS.Predictors, EXPERIMENTS.Sign
+EXPERIMENTS.Deletion <- 
+EXPERIMENTS.Distance <- 
+EXPERIMENTS.Predictors <- 
+EXPERIMENTS.Sign <- 
+IndependentSemanticAudit <- Main, Barrier.Numbered
+Literature <- 
+Main <- Asymptotic, Barrier.Financing, Barrier.HighDegree, Barrier.NormalStop, Barrier.Success, Barrier.Targets, Barrier.Finish, EXPERIMENTS.CheckAll
+Validation <- Audit, Bridge

@@ -1,0 +1,27 @@
+name: Manual Lean verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify source manifest and imports
+        run: python3 -BS tools/scan.py
+      - name: Install Lean and pinned packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lake exe cache get
+          python3 -BS tools/scan.py --consumer .
+      - name: Compile every project module and replay
+        run: |
+          python3 -BS tools/build.py Validation --bin "$(lean --print-prefix)/bin" --jobs 2 --fresh --out work/check --log logs/run.txt --replay
+          python3 -BS tools/scan.py --consumer . --objects work/check
+          python3 -BS tools/inspect_run.py logs/run.txt

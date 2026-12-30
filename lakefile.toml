@@ -1,0 +1,21 @@
+name = "PropertyBDivergence"
+version = "1.0.0"
+defaultTargets = ["Review"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "Asymptotic"
+
+[[lean_lib]]
+name = "EXPERIMENTS"
+
+[[lean_lib]]
+name = "Barrier"
+
+[[lean_lib]]
+name = "Review"
+roots = ["Main", "IndependentSemanticAudit", "Audit", "Bridge", "Literature", "Validation"]

@@ -1,0 +1,16 @@
+import Validation
+open Lean
+run_cmd do
+  let env ← getEnv
+  let mut first : NameMap ConstantInfo := {}
+  let mut repeats := 0
+  for modName in env.header.moduleNames, md in env.header.moduleData do
+    if [`Asymptotic, `EXPERIMENTS, `Barrier, `Main, `IndependentSemanticAudit, `Audit,
+        `Validation, `Bridge, `Literature].any (fun n => n.isPrefixOf modName) then
+      for c in md.constants do
+        if let some prev := first.find? c.name then
+          repeats := repeats+1
+          IO.println s!"{c.name} in {modName}, same type {prev.type == c.type}, same body {prev.value? == c.value?}"
+        else
+          first := first.insert c.name c
+  IO.println s!"repeated entries {repeats}"

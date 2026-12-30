@@ -1,0 +1,167 @@
+{
+  "allowedAxioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "centralAxioms": {
+    "Barrier.erdos629": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Barrier.erdos901": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Barrier.flagship": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Barrier.two_tests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Barrier.unrestricted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Independent.numbered_divergence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Independent.simultaneous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Independent.strict_minima": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Literature.attained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Literature.review": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "checkerInput": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "counts": {
+      "axiom": 3,
+      "def": 5936,
+      "inductive": 666,
+      "opaque": 2,
+      "quot": 4,
+      "thm": 16821
+    },
+    "expressions": 3249905,
+    "records": 23432,
+    "sha256": "af6466fa8893f3694ef194e6101475708e5783f7cced7efc5aafa8dec953fdfc",
+    "types_and_proofs": {
+      "Barrier.erdos629": [
+        2080707,
+        3232081
+      ],
+      "Barrier.erdos901": [
+        2054704,
+        3232078
+      ],
+      "Barrier.flagship": [
+        3232109,
+        3232115
+      ],
+      "Barrier.two_tests": [
+        2033480,
+        2038327
+      ],
+      "Barrier.unrestricted": [
+        2906882,
+        3232074
+      ],
+      "Independent.numbered_divergence": [
+        3244212,
+        3244363
+      ],
+      "Independent.simultaneous": [
+        3235000,
+        3235130
+      ],
+      "Independent.strict_minima": [
+        3236189,
+        3237008
+      ],
+      "Literature.attained": [
+        3249848,
+        3249904
+      ],
+      "Literature.review": [
+        3249247,
+        3249841
+      ]
+    }
+  },
+  "claimComparison": true,
+  "combined": [
+    4993,
+    3600,
+    4987,
+    3594
+  ],
+  "compiled": 406,
+  "entryColumns": [
+    "entries",
+    "theoremEntries",
+    "uniqueNames",
+    "uniqueTheoremNames"
+  ],
+  "externalChecks": {
+    "con-leche": "0",
+    "con-ron": "0",
+    "lean4lean": "0",
+    "leanchecker-paranoid": "0",
+    "leanexport": "0",
+    "nanoda_bin": "0"
+  },
+  "flagshipProjectNames": 3151,
+  "freshReplayExit": 0,
+  "importOnly": [
+    "Asymptotic",
+    "Audit",
+    "EXPERIMENTS.CheckAll",
+    "Validation"
+  ],
+  "imports": 560,
+  "lean": "Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+  "modules": 406,
+  "originalModules": [
+    4965,
+    3582,
+    4959,
+    3576
+  ],
+  "replayTarget": "Validation",
+  "supplement": [
+    28,
+    18,
+    28,
+    18
+  ],
+  "unexpectedAxioms": [],
+  "warnings": 316
+}

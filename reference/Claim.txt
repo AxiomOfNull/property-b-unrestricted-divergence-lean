@@ -1,0 +1,17 @@
+import Mathlib.Combinatorics.SimpleGraph.Bipartite
+import Mathlib.Analysis.Real.Sqrt
+
+/-- The intended conclusions, with no local project imports. -/
+def Expected : Prop :=
+  ∀ multiplier : ℝ, 0 < multiplier → ∃ threshold : ℕ, ∀ k : ℕ, threshold ≤ k →
+    (∀ (A : Type) (edges : Finset (Finset A)),
+      (∀ E ∈ edges, E.card = k) →
+      (edges.card : ℝ) ≤ multiplier * (2 : ℝ)^k * Real.sqrt k →
+      ∃ color : A → Bool, ∀ E ∈ edges,
+        (∃ v ∈ E, color v = true) ∧ (∃ w ∈ E, color w = false)) ∧
+    (∀ (U Palette : Type) [Fintype U] (graph : SimpleGraph U) (lists : U → Finset Palette),
+      (∃ partition : U → Bool, ∀ v w, graph.Adj v w → partition v ≠ partition w) →
+      (∀ v, (lists v).card = k) →
+      (Fintype.card U : ℝ) ≤ multiplier * (2 : ℝ)^k * Real.sqrt k →
+      ∃ pick : U → Palette, (∀ v, pick v ∈ lists v) ∧
+        ∀ v w, graph.Adj v w → pick v ≠ pick w)

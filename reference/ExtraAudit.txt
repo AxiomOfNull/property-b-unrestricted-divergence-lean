@@ -1,0 +1,22 @@
+import Validation
+import Lean.Util.CollectAxioms
+import Lean.Util.FoldConsts
+open Lean
+run_cmd do
+  let env ← getEnv
+  let allowed := [`propext, `Classical.choice, `Quot.sound]
+  let mut seen := 0
+  for modName in env.header.moduleNames, md in env.header.moduleData do
+    if [`Literature,`Bridge,`Validation,`Audit].contains modName then
+      seen := seen + 1
+      IO.println s!"Module {modName} has {md.constants.size} declarations"
+      for ci in md.constants do
+        if ci.isUnsafe || ci.isPartial then throwError "Unsafe or partial {ci.name}"
+        if let .axiomInfo _ := ci then throwError "Axiom {ci.name}"
+        let axs ← collectAxioms ci.name
+        for ax in axs do
+          unless allowed.contains ax do throwError "Unexpected dependency {ax}"
+        let kind := if ci.isTheorem then "thm" else "decl"
+        let xs := String.intercalate "," (axs.toList.map toString)
+        IO.println s!"EXTRA\t{modName}\t{kind}\t{ci.name}\t{xs}"
+  unless seen == 4 do throwError "Missing audit import"
